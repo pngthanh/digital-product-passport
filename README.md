@@ -501,7 +501,7 @@ Ba điểm Monad khác Ethereum mà hệ thống đã tính tới:
 ## Quy trình phát triển
 
 - Nhóm phát triển theo 13 module (M1 → M13). Mỗi module có tài liệu trong `docs/` ghi lại quyết định thiết kế (D14–D104), luồng nghiệp vụ, API, bảng truy vết, gas và test chứng minh.
-- Nhóm sử dụng trợ lý AI (Claude) để **hỗ trợ** viết mã, test và tài liệu. Nhóm chịu trách nhiệm phân tích nghiệp vụ, chọn phương án thiết kế, đọc hiểu và chỉnh sửa mã, chạy kiểm thử, deploy và vận hành hệ thống trên Monad Testnet.
+- Nhóm chịu trách nhiệm phân tích nghiệp vụ, thiết kế kiến trúc, xây dựng mã nguồn, kiểm thử, triển khai và vận hành hệ thống trên Monad Testnet. Công cụ AI được sử dụng để hỗ trợ rà soát nội dung.
 - Trước khi push lên `main`, nhóm chạy đủ format, lint, typecheck, test, e2e, build trên máy; CI trên GitHub chạy lại các bước này sau mỗi lần push.
 
 ## Lịch sử phát triển
