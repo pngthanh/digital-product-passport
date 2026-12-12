@@ -1,8 +1,16 @@
 # Hộ chiếu số sản phẩm (Digital Product Passport)
 
-Hệ thống theo dõi vòng đời, bảo hành và quyền sở hữu của từng sản phẩm. Mỗi sản phẩm có một "hộ chiếu số" và một mã QR riêng; các sự kiện quan trọng (phát hành, giao hàng, bán, sửa chữa, kiểm định, đổi chủ, thu hồi) do đúng đơn vị có thẩm quyền ghi lên blockchain **Monad Testnet** (chain ID `10143`). Ai cũng quét mã QR để xem lịch sử và tự đối chiếu với blockchain, không cần tin máy chủ của hệ thống.
+Mỗi sản phẩm có một mã QR để người mua tra cứu lịch sử phát hành, bán hàng, bảo hành, sửa chữa và chuyển quyền sở hữu. Người xem có thể tự đối chiếu dữ liệu hiển thị với bản ghi trên Monad Testnet ngay trong trình duyệt. Mã QR có thể bị sao chép, nên kết quả đối chiếu chỉ xác nhận hồ sơ số.
 
-Mô hình **Hybrid**: tài khoản đăng nhập bằng email và mật khẩu như web thông thường, còn mọi giao dịch on-chain do **chính ví MetaMask của người dùng** ký và trả gas. Hệ thống không giữ ví hay khoá của ai; backend chỉ ký giấy phép EIP-712 để contract kiểm tra quyền. Token MON chỉ dùng để kiểm thử, không có giá trị thương mại hay pháp lý.
+**Next.js · NestJS · PostgreSQL · Prisma · Solidity · Hardhat · ethers.js**
+
+[Kịch bản demo](docs/demo-kich-ban.md) · [Cách xác minh hộ chiếu](docs/m11-verification.md) · [Kiểm thử trên GitHub Actions](https://github.com/pngthanh/digital-product-passport/actions/workflows/ci.yml)
+
+## Khi dữ liệu không khớp
+
+[Ca kiểm thử VER-01](apps/api/test/verification/verification.e2e-spec.ts) mô phỏng việc sửa trạng thái sản phẩm trực tiếp trong PostgreSQL. Khi có yêu cầu xác minh, hệ thống đối chiếu trạng thái với hợp đồng thông minh, chỉ ra trường bị thay đổi và tạo cảnh báo cho quản trị viên.
+
+Người dùng đăng nhập bằng email và mật khẩu. Với các thao tác ghi lên Monad Testnet (chain ID `10143`), người dùng ký bằng MetaMask và trả gas bằng MON thử nghiệm. Máy chủ ký giấy phép EIP-712 để hợp đồng kiểm tra quyền và không giữ khóa riêng của người dùng.
 
 - [Chức năng](#chức-năng)
 - [Kiến trúc](#kiến-trúc)
@@ -501,7 +509,7 @@ Ba điểm Monad khác Ethereum mà hệ thống đã tính tới:
 ## Quy trình phát triển
 
 - Nhóm phát triển theo 13 module (M1 → M13). Mỗi module có tài liệu trong `docs/` ghi lại quyết định thiết kế (D14–D104), luồng nghiệp vụ, API, bảng truy vết, gas và test chứng minh.
-- Nhóm chịu trách nhiệm phân tích nghiệp vụ, thiết kế kiến trúc, xây dựng mã nguồn, kiểm thử, triển khai và vận hành hệ thống trên Monad Testnet. Công cụ AI được sử dụng để hỗ trợ rà soát nội dung.
+- Nhóm chịu trách nhiệm phân tích nghiệp vụ, thiết kế kiến trúc, xây dựng mã nguồn, kiểm thử, triển khai và vận hành hệ thống trên Monad Testnet. Nhóm chỉ dùng AI để tra cứu, rà soát và hỗ trợ trình bày báo cáo.
 - Trước khi push lên `main`, nhóm chạy đủ format, lint, typecheck, test, e2e, build trên máy; CI trên GitHub chạy lại các bước này sau mỗi lần push.
 
 ## Lịch sử phát triển
