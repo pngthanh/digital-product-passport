@@ -1,6 +1,7 @@
 import { DEFAULT_ADMIN_ROLE, PARTY_REGISTRY_ABI } from '@dpp/shared';
 import { Contract, getAddress, isAddress } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import ServiceTicketModule from '../ignition/modules/service-tickets.js';
 
 /**
@@ -50,7 +51,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-services-${Date.now()}`
-    : `chain-${chainId}-services-v${SERVICE_TICKET_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-services-v${SERVICE_TICKET_VERSION}`);
 
 const { serviceTicketManager } = await ignition.deploy(ServiceTicketModule, {
   parameters: { ServiceTicketModule: { partyRegistry, productPassport, warrantyManager } },

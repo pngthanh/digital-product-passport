@@ -14,7 +14,8 @@ async function bootstrap(): Promise<void> {
   app.useLogger(createLogger(config, 'DPP-API'));
   configureHttpApp(app, config);
 
-  await app.listen(config.apiPort);
+  if (process.env.DPP_PREVIEW === '1') await app.listen(config.apiPort, '127.0.0.1');
+  else await app.listen(config.apiPort);
   Logger.log(`API đang chạy tại http://localhost:${config.apiPort}/${API_PREFIX}`, 'Bootstrap');
 }
 

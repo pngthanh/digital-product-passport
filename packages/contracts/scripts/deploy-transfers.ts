@@ -1,6 +1,7 @@
 import { DEFAULT_ADMIN_ROLE, PARTY_REGISTRY_ABI } from '@dpp/shared';
 import { Contract, getAddress, isAddress } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import OwnershipTransferModule from '../ignition/modules/transfers.js';
 
 /**
@@ -54,7 +55,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-transfers-${Date.now()}`
-    : `chain-${chainId}-transfers-v${OWNERSHIP_TRANSFER_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-transfers-v${OWNERSHIP_TRANSFER_VERSION}`);
 
 const { ownershipTransfer } = await ignition.deploy(OwnershipTransferModule, {
   parameters: {

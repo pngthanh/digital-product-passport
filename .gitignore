@@ -7,8 +7,6 @@ dist-worker/
 .next/
 out/
 next-env.d.ts
-# Next.js tự sinh khi chạy `next dev`
-apps/web/AGENTS.md
 *.tsbuildinfo
 
 # Hardhat
@@ -17,6 +15,7 @@ packages/contracts/cache/
 packages/contracts/types/
 packages/contracts/coverage/
 packages/contracts/ignition/deployments/chain-31337*/
+packages/contracts/ignition/deployments/instance-*/
 
 # File biên bản sửa chữa người dùng tải lên (M7, UPLOAD_DIR)
 apps/api/storage/

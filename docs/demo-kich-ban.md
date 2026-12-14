@@ -2,37 +2,16 @@
 
 Theo Mục 22 của tài liệu phân tích: 13 bước, từ duyệt doanh nghiệp tới tra cứu công khai. Có hai cách demo:
 
-- **Hardhat local** (mục 1): một lệnh dựng sẵn bước 1–6, bước 7–13 làm trực tiếp trên web. Không cần Internet, không tốn MON, làm lại được bao nhiêu lần cũng được. Nên dùng khi trình bày.
+- **Hardhat local** (mục 1): một lệnh dựng sẵn bước 1–6, bước 7–13 làm trực tiếp trên web. Sau khi đã tải đủ thư viện và công cụ, không cần RPC bên ngoài, không tốn MON, làm lại được bao nhiêu lần cũng được. Nên dùng khi trình bày.
 - **Monad Testnet** (mục 2): làm cả 13 bước bằng MetaMask trên mạng thật, mở từng giao dịch trên MonadVision. Dùng khi hội đồng muốn xem mạng thật, hoặc quay video trước.
 
 Tên và email trong kịch bản là dữ liệu giả. Không dùng ví hay khoá thật cho demo local. Muốn kiểm thử mọi chức năng (không chỉ 13 bước demo) thì dùng [kịch bản kiểm thử toàn hệ thống](kich-ban-kiem-thu.md).
 
 ## 1. Demo trên Hardhat local
 
-### 1.1. Chuẩn bị (một lần, khoảng 10 phút)
+### 1.1. Chuẩn bị
 
-```powershell
-# Giữ cấu hình Monad để quay lại sau demo (.env.* không bị commit)
-Copy-Item .env .env.monad
-
-# Cửa sổ 1: Hardhat node (chain 31337). Để cửa sổ này mở suốt buổi demo.
-pnpm --filter @dpp/contracts node
-```
-
-Ở cửa sổ 2, làm đúng phần [Chạy với blockchain cục bộ](../README.md#chạy-với-blockchain-cục-bộ) của README: sửa `CHAIN_ID=31337`, `RPC_URL=http://127.0.0.1:8545`, `RPC_FALLBACK_URL=`; chạy 6 lệnh `deploy:*:local` và chép địa chỉ, block deploy vào `.env`. Sau đó:
-
-```powershell
-# Làm sạch CSDL dev (mốc quét của Indexer phải bắt đầu từ chain mới)
-pnpm --filter @dpp/api db:reset
-pnpm dev
-# Chờ log "Worker đã sẵn sàng trên Hardhat Local"
-
-# Cửa sổ 3: dựng bước 1–6 (khoảng 20 giây). Mật khẩu chung của 7 tài khoản demo do bạn đặt:
-$env:DEMO_PASSWORD="<mật khẩu từ 10 ký tự>"
-pnpm --filter @dpp/api demo:seed
-```
-
-Script in ra 7 tài khoản, ví Hardhat tương ứng và link hộ chiếu công khai của laptop `ABC-2026-000128`. Ghi lại link và mật khẩu ra giấy (đừng lưu vào repo).
+Làm theo [hướng dẫn chạy local](local-demo.md) đến hết bước 6. Nếu đã chạy seed thì dùng ngay đường dẫn hộ chiếu đã in ra. Các tài khoản mẫu dùng chung mật khẩu do người chạy tự đặt.
 
 | Ví Hardhat | Email                      | Vai trò                            |
 | ---------- | -------------------------- | ---------------------------------- |
@@ -75,14 +54,7 @@ Phần thêm nếu còn thời gian: Admin mở **Quản trị → Tổng quan**
 
 ### 1.4. Sau demo
 
-```powershell
-# Quay lại cấu hình Monad
-Copy-Item .env.monad .env -Force
-pnpm --filter @dpp/api db:reset   # CSDL dev đang chứa dữ liệu chain local
-pnpm dev                          # Worker quét lại Monad từ block deploy
-```
-
-`db:reset` xoá dữ liệu Monad đã chiếu trong CSDL dev. Dữ liệu trên Monad vẫn còn: Worker quét lại từ block deploy và dựng lại doanh nghiệp, sản phẩm, lịch sử. Tài khoản web (email, mật khẩu) thì phải đăng ký lại. Muốn giữ nguyên tài khoản Monad, dùng một CSDL riêng cho demo: tạo database `dpp_demo` rồi đặt `DATABASE_URL` trong `.env` local trỏ tới nó.
+Dừng ứng dụng rồi dừng Hardhat khi kết thúc. Dữ liệu chain local trong bộ nhớ sẽ mất khi node dừng. Giữ nguyên database cũ. Nếu cần quay lại Monad, dùng đúng cấu hình đã lưu và DB riêng tương ứng với Monad trước khi bật Worker.
 
 ## 2. Demo trên Monad Testnet (danh sách việc)
 

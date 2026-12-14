@@ -1,5 +1,6 @@
 import { Contract, getAddress, isAddress } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import InspectionModule from '../ignition/modules/inspections.js';
 
 /**
@@ -52,7 +53,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-inspections-${Date.now()}`
-    : `chain-${chainId}-inspections-v${INSPECTION_REGISTRY_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-inspections-v${INSPECTION_REGISTRY_VERSION}`);
 
 const { inspectionRegistry } = await ignition.deploy(InspectionModule, {
   parameters: { InspectionModule: { partyRegistry, productPassport } },

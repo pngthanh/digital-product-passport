@@ -1,5 +1,6 @@
 import { Wallet } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import PartyRegistryModule from '../ignition/modules/party-registry.js';
 
 /**
@@ -36,7 +37,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-${Date.now()}`
-    : `chain-${chainId}-v${PARTY_REGISTRY_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-v${PARTY_REGISTRY_VERSION}`);
 
 const { partyRegistry } = await ignition.deploy(PartyRegistryModule, {
   parameters: { PartyRegistryModule: { registrar } },
