@@ -1,6 +1,7 @@
 import { DEFAULT_ADMIN_ROLE, PARTY_REGISTRY_ABI } from '@dpp/shared';
 import { Contract, getAddress, isAddress } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import ProductPassportModule from '../ignition/modules/product-passport.js';
 
 /**
@@ -44,7 +45,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-products-${Date.now()}`
-    : `chain-${chainId}-products-v${PRODUCT_PASSPORT_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-products-v${PRODUCT_PASSPORT_VERSION}`);
 
 const { productPassport, warrantyManager } = await ignition.deploy(ProductPassportModule, {
   parameters: { ProductPassportModule: { partyRegistry: getAddress(registryAddress) } },

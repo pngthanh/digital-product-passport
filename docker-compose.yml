@@ -1,9 +1,9 @@
-name: dpp
+name: ${DPP_PROJECT:-dpp}
 
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: dpp-postgres
+    container_name: ${DPP_PROJECT:-dpp}-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-dpp}

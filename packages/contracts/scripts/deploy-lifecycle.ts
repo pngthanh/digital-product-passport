@@ -1,6 +1,7 @@
 import { DEFAULT_ADMIN_ROLE, PARTY_REGISTRY_ABI } from '@dpp/shared';
 import { Contract, getAddress, isAddress } from 'ethers';
 import { network } from 'hardhat';
+import { deploymentIdForInstance } from './deployment-id.js';
 import ProductLifecycleModule from '../ignition/modules/lifecycle.js';
 
 /**
@@ -54,7 +55,7 @@ const startBlock = await ethers.provider.getBlockNumber();
 const deploymentId =
   chainId === LOCAL_CHAIN_ID
     ? `chain-${chainId}-lifecycle-${Date.now()}`
-    : `chain-${chainId}-lifecycle-v${PRODUCT_LIFECYCLE_VERSION}`;
+    : deploymentIdForInstance(`chain-${chainId}-lifecycle-v${PRODUCT_LIFECYCLE_VERSION}`);
 
 const { productLifecycle } = await ignition.deploy(ProductLifecycleModule, {
   parameters: {

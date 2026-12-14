@@ -10,6 +10,9 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
+    "instance:init": "node scripts/init-instance.mjs",
+    "instance:test": "node --experimental-strip-types --test scripts/instance.test.mjs",
+    "demo": "node scripts/demo.mjs",
     "postinstall": "pnpm --filter @dpp/shared build && pnpm --filter @dpp/api db:generate",
     "dev": "pnpm --filter @dpp/api --filter @dpp/web --parallel run \"/^dev(:worker)?$/\"",
     "build": "pnpm -r build",
